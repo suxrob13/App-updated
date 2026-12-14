@@ -1,0 +1,18 @@
+
+workflows:
+  android-build:
+    name: FocusLock Android APK
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+
+    environment:
+      java: 17
+
+    scripts:
+      - name: Build Android APK
+        script: |
+          cd FocusLock-Android-Starter
+          gradle assembleDebug
+
+    artifacts:
+      - FocusLock-Android-Starter/app/build/outputs/apk/debug/*.apk

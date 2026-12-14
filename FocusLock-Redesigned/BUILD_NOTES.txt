@@ -1,0 +1,2 @@
+FocusLock redesigned source archive. See FocusLock-Android-Starter/README.md.
+No APK is included; this is source code and needs Android SDK/Gradle build.

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FocusLock</string>
+    <string name="guard_description">Отслеживает выбранные приложения и возвращает на главный экран при достижении дневного лимита.</string>
+</resources>

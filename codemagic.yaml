@@ -9,16 +9,26 @@ workflows:
       java: 17
 
     scripts:
-      - name: Check project structure
+      - name: Find Gradle project
         script: |
-          cd FocusLock-Redesigned
-          ls -la
+          echo "Searching for Gradle project..."
+          find . -maxdepth 7 -type f \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -print
 
       - name: Build Android APK
         script: |
-          cd FocusLock-Redesigned
+          SETTINGS_FILE=$(find . -maxdepth 7 -type f \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -print -quit)
+
+          if [ -z "$SETTINGS_FILE" ]; then
+            echo "ERROR: Gradle settings file not found!"
+            find . -maxdepth 5 -type f -print
+            exit 1
+          fi
+
+          PROJECT_DIR=$(dirname "$SETTINGS_FILE")
+          echo "Gradle project found: $PROJECT_DIR"
+
+          cd "$PROJECT_DIR"
           gradle assembleDebug
 
     artifacts:
-      - FocusLock-Redesigned/app/build/outputs/apk/debug/*.apk
-
+      - "**/app/build/outputs/apk/debug/*.apk"

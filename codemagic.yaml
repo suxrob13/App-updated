@@ -11,13 +11,14 @@ workflows:
     scripts:
       - name: Check project structure
         script: |
+          cd FocusLock-Redesigned
           ls -la
-          ls -la FocusLock-Android-Starter
 
       - name: Build Android APK
         script: |
-          cd FocusLock-Android-Starter
+          cd FocusLock-Redesigned
           gradle assembleDebug
 
     artifacts:
-      - FocusLock-Android-Starter/app/build/outputs/apk/debug/*.apk
+      - FocusLock-Redesigned/app/build/outputs/apk/debug/*.apk
+

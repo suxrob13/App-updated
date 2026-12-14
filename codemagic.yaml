@@ -8,11 +8,13 @@ workflows:
     environment:
       java: 17
 
-    scripts:
-      - name: Build Android APK
-        script: |
-          cd FocusLock-Android-Starter
-          gradle assembleDebug
+
+scripts:
+  - name: Build Android APK
+    script: |
+      cd FocusLock-Android-Starter
+      gradle assembleDebug
+
 
     artifacts:
       - FocusLock-Android-Starter/app/build/outputs/apk/debug/*.apk
